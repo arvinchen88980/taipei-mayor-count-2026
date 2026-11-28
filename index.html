@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>雙北市長開票</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff4f7;color:#132b3a;font:1rem system-ui,sans-serif}main{max-width:1050px;margin:auto;padding:clamp(20px,5vw,64px)}h1{font-size:clamp(2rem,5vw,3.5rem);margin:.25em 0}p{color:#435d70;line-height:1.6}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;margin:26px 0}article{background:white;border:1px solid #cbdce6;border-radius:18px;padding:24px}h2{margin:0 0 16px}.track{height:7px;background:#dfebf1;border-radius:8px;margin:8px 0 16px}.track i{display:block;height:100%;background:#278783;border-radius:inherit} .turnout{background:#e7e0f1}.turnout i{background:#7654a4}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:10px 0;border-bottom:1px solid #e4edf2}th:first-child,td:first-child{text-align:left}th{color:#435d70;font-size:.9rem}small{color:#435d70}a{color:#086469}button{font:inherit;padding:8px 12px;border:1px solid #77a4a7;border-radius:8px;background:white;color:#124f54}footer{line-height:1.7}
+</style><main><small>2026 年 11 月 28 日・九合一地方選舉</small><h1>雙北市長開票</h1><p><strong>資料更新時間</strong>　<time>尚無開票資料</time></p><p>中選會預計下午 4 點後提供即時開票。<br>本頁更新時間 <time datetime="2026-11-28T12:00+08:00">11/28 12:00</time>（台灣時間）<br><a href="https://www.cec.gov.tw/">查看中選會最新開票</a></p><section class="grid" id="cities" aria-label="兩市開票資訊"></section><footer><p>投票率＝實際投票人數 ÷ 選舉人數<br>開票率（按票數）＝已開出總票數（含無效票）÷ 實際投票人數<br>得票率＝候選人票數 ÷ 已回報有效票</p><a href="https://info.cec.gov.tw/vote2026/">中選會官方選舉專區</a> · <a href="https://www.cna.com.tw/news/aloc/202611240181.aspx">新北投開票所總數來源</a></footer></main>
+<script>
+const cities=[['台北市',48,120,['郭璽','林志成','沈伯洋','蕭文乾','蔣萬安','唐新民']],['新北市',66,150,['蘇巧慧','蘇輝煌','李四川']]];
+for(const [name,count,total,people] of cities){
+const rate=0;
+const votes=people.map(()=>12000);
+const sum=votes.reduce((a,b)=>a+b,0);
+const rows=people.map((person,index)=>{
+const share=(votes[index]/sum*100).toFixed(1);
+return `<tr><td>${index+1}　${person}<div class="track" aria-hidden="true"><i style="width:0%"></i></div></td><td>—</td><td>—</td></tr>`;
+}).join('');
+document.querySelector('#cities').insertAdjacentHTML('beforeend',`<article><h2>${name}</h2><p>選舉人數 <strong>${name==="台北市"?"2,031,431":"3,434,625"}</strong> 人<br>投票人數 <strong>尚未公布</strong></p><strong>投票率</strong> <small>尚未公布</small><div class="track turnout" aria-hidden="true"></div><p>投開票所 <span aria-label="已回報所數／總所數">—／<strong>${name==="新北市"?"2,728":"—"} 所</strong></span></p><strong>開票率（按票數） —</strong> <small>（已開出：— 票）</small><div class="track" aria-hidden="true"></div><table><thead><tr><th scope="col">候選人</th><th scope="col">得票數</th><th scope="col">得票率</th></tr></thead><tbody>${rows}</tbody></table></article>`);
+}
+</script></html>
